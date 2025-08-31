@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>InterCare Hub - Sign In & Appointments</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f2f2f2; }
+    .container { width: 350px; margin: 30px auto; background-color: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+    h2, h3 { text-align: center; color: #007bff; }
+    label { display: block; margin-bottom: 8px; }
+    input[type="text"], input[type="password"], select, input[type="date"], input[type="time"] {
+      width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px;
+    }
+    button { width: 100%; padding: 10px; background: #007bff; color: #fff; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .info-section { margin: 30px auto; width: 80%; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.10); }
+    .appointment-section { margin: 30px auto; width: 80%; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.10);}
+    .confirmation { padding: 12px; background: #e0ffe0; color: #185c1f; border-radius: 5px; margin-top: 12px; text-align: center; display: none;}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Sign In</h2>
+    <form id="signinForm">
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        <option value="">Select Role</option>
+        <option value="doctor">Doctor</option>
+        <option value="patient">Patient</option>
+      </select>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <div class="info-section" id="doctorInfo" style="display:none;">
+    <h3>Doctor Information</h3>
+    <p>Welcome! As a Doctor, you can:</p>
+    <ul>
+      <li>View Patient Records</li>
+      <li>Manage Appointments</li>
+      <li>Access Lab Results</li>
+      <li>Prescribe Medications</li>
+    </ul>
+  </div>
+
+  <div class="info-section" id="patientInfo" style="display:none;">
+    <h3>Patient Information</h3>
+    <p>Welcome! As a Patient, you can:</p>
+    <ul>
+      <li>Book Appointments</li>
+      <li>View Medical History</li>
+      <li>Check Bills and Payments</li>
+      <li>Access Lab Reports</li>
+    </ul>
+  </div>
+
+  <!-- Appointment Booking Section (visible only for patient role) -->
+  <div class="appointment-section" id="appointmentSection" style="display:none;">
+    <h3>Book Appointment</h3>
+    <form id="appointmentForm">
+      <label for="apptName">Patient Name</label>
+      <input type="text" id="apptName" name="apptName" required>
+
+      <label for="apptDoctor">Select Doctor</label>
+      <select id="apptDoctor" name="apptDoctor" required>
+        <option value="">Choose Doctor</option>
+        <option value="Dr. Anitha">Dr. Anitha</option>
+        <option value="Dr. Kumar">Dr. Kumar</option>
+        <option value="Dr. Singh">Dr. Singh</option>
+      </select>
+
+      <label for="apptDate">Date</label>
+      <input type="date" id="apptDate" name="apptDate" required>
+
+      <label for="apptTime">Time</label>
+      <input type="time" id="apptTime" name="apptTime" required>
+
+      <button type="submit">Confirm Appointment</button>
+    </form>
+    <div class="confirmation" id="confirmMsg">
+      Appointment booked successfully!
+    </div>
+  </div>
+
+  <script>
+    // Handle sign-in and display info sections
+    document.getElementById('signinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var role = document.getElementById('role').value;
+      if (role === "doctor") {
+        document.getElementById('doctorInfo').style.display = "block";
+        document.getElementById('patientInfo').style.display = "none";
+        document.getElementById('appointmentSection').style.display = "none";
+      } else if (role === "patient") {
+        document.getElementById('patientInfo').style.display = "block";
+        document.getElementById('doctorInfo').style.display = "none";
+        document.getElementById('appointmentSection').style.display = "block";
+      }
+    });
+
+    // Handle appointment booking (patient only)
+    document.getElementById("appointmentForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("confirmMsg").style.display = "block";
+      setTimeout(function(){
+        document.getElementById("confirmMsg").style.display = "none";
+        document.getElementById("appointmentForm").reset();
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
